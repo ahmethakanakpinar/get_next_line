@@ -6,7 +6,7 @@
 /*   By: aakpinar <aakpinar@student.42istanbul.c    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/26 17:46:19 by aakpinar          #+#    #+#             */
-/*   Updated: 2026/12/26 17:46:19 by aakpinar         ###   ########.fr       */
+/*   Updated: 2026/12/26 19:07:24 by aakpinar         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -22,10 +22,17 @@
 
 # define MAX_FD 1024
 
+typedef struct s_stash
+{
+	char	*data;
+	char	*rest;
+	size_t	len;
+	size_t	room;
+}	t_stash;
+
 char	*get_next_line(int fd);
-size_t	ft_strlen(const char *str);
-char	*ft_strchr(const char *str, int c);
 void	*ft_memcpy(void *dst, const void *src, size_t n);
-char	*ft_strjoin(char *stash, const char *buffer);
+int		grow_stash(t_stash *stash, size_t size);
+void	clear_stash(t_stash *stash);
 
 #endif
